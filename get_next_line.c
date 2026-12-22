@@ -6,15 +6,15 @@
 /*   By: wdaou <wdaou@student.42beirut.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:08:13 by wdaou             #+#    #+#             */
-/*   Updated: 2026/12/22 16:17:32 by wdaou            ###   ########.fr       */
+/*   Updated: 2026/12/22 17:16:54 by wdaou            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-// #include <fcntl.h>
-// #include <stdio.h>
-// #include <stdlib.h>
-// #include <unistd.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 static size_t	line_len(const char *s)
 {
@@ -28,13 +28,50 @@ static size_t	line_len(const char *s)
 	return (len);
 }
 
+char	*append_chunk(char *stash, char *buf, size_t *len, size_t *cap)
+{
+	size_t	buf_len;
+	size_t	new_cap;
+	char	*next;
+
+	buf_len = ft_strlen(buf);
+	if (*len + buf_len + 1 > *cap)
+	{
+		new_cap = *cap * 2;
+		if (new_cap < 64)
+			new_cap = 64;
+		while (new_cap < *len + buf_len + 1)
+			new_cap *= 2;
+		next = malloc(new_cap);
+		if (!next)
+			return (free(stash), NULL);
+		if (stash && *len > 0)
+			copy_str(next, stash, *len);
+		free(stash);
+		stash = next;
+		*cap = new_cap;
+	}
+	copy_str(stash + *len, buf, buf_len);
+	*len += buf_len;
+	stash[*len] = '\0';
+	return (stash);
+}
+
 static int	fill_stash(int fd, char **stash, char *buffer)
 {
 	ssize_t	bytes;
-	char	*joined;
+	size_t	len;
+	size_t	cap;
 
-	bytes = 1;
-	while (bytes > 0 && !ft_strchr(*stash, '\n'))
+	bytes = 0;
+	len = 0;
+	cap = 0;
+	if (*stash)
+	{
+		len = ft_strlen(*stash);
+		cap = len + 1;
+	}
+	while (!*stash || !ft_strchr(*stash, '\n'))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
@@ -42,10 +79,8 @@ static int	fill_stash(int fd, char **stash, char *buffer)
 		if (bytes == 0)
 			break ;
 		buffer[bytes] = '\0';
-		joined = ft_strjoin(*stash, buffer);
-		free(*stash);
-		*stash = joined;
-		if (!joined)
+		*stash = append_chunk(*stash, buffer, &len, &cap);
+		if (!*stash)
 			return (-1);
 	}
 	return (1);
@@ -58,25 +93,19 @@ static char	*extract_line(char **stash)
 	size_t	len;
 
 	if (!*stash || !**stash)
-	{
-		free(*stash);
-		*stash = NULL;
-		return (NULL);
-	}
+		return (free(*stash), *stash = NULL, NULL);
 	len = line_len(*stash);
 	line = ft_substr(*stash, 0, len);
+	if (!line)
+		return (free(*stash), *stash = NULL, NULL);
 	rest = ft_substr(*stash, len, ft_strlen(*stash) - len);
 	free(*stash);
-	*stash = NULL;
-	if (!line || !rest)
+	if (!rest || !*rest)
 	{
-		free(line);
-		line = NULL;
-	}
-	if (!line || !*rest)
 		free(rest);
-	else
-		*stash = rest;
+		rest = NULL;
+	}
+	*stash = rest;
 	return (line);
 }
 

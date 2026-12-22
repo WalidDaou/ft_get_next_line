@@ -6,7 +6,7 @@
 /*   By: wdaou <wdaou@student.42beirut.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:08:25 by wdaou             #+#    #+#             */
-/*   Updated: 2026/12/22 16:08:27 by wdaou            ###   ########.fr       */
+/*   Updated: 2026/12/22 17:18:10 by wdaou            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
-static void	copy_str(char *dst, const char *src, size_t n)
+void	copy_str(char *dst, const char *src, size_t n)
 {
 	size_t	i;
 

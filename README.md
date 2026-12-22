@@ -20,12 +20,7 @@ Compile with a buffer size of your choice:
 
 ```
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -I . get_next_line.c get_next_line_utils.c -o gnl
-./gnl file.txt
-```
-
-BUFFER_SIZE defaults to 42 when it is not defined at compile time. Leak check:
-
-```
+./gnl file.txtstatus = fill_stash(fd, &stash, buffer);
 valgrind --leak-check=full --show-leak-kinds=all ./gnl file.txt
 ```
 
