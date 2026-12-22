@@ -11,10 +11,10 @@
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+// #include <fcntl.h>
+// #include <stdio.h>
+// #include <stdlib.h>
+// #include <unistd.h>
 
 static size_t	line_len(const char *s)
 {
@@ -67,12 +67,16 @@ static char	*extract_line(char **stash)
 	line = ft_substr(*stash, 0, len);
 	rest = ft_substr(*stash, len, ft_strlen(*stash) - len);
 	free(*stash);
-	if (!line || !rest || !*rest)
+	*stash = NULL;
+	if (!line || !rest)
 	{
-		free(rest);
-		rest = NULL;
+		free(line);
+		line = NULL;
 	}
-	*stash = rest;
+	if (!line || !*rest)
+		free(rest);
+	else
+		*stash = rest;
 	return (line);
 }
 

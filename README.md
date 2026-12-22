@@ -19,7 +19,7 @@ Files: `get_next_line.h`, `get_next_line.c`, `get_next_line_utils.c`.
 Compile with a buffer size of your choice:
 
 ```
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -I . get_next_line.c get_next_line_utils.c tests/main.c -o gnl
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -I . get_next_line.c get_next_line_utils.c -o gnl
 ./gnl file.txt
 ```
 
@@ -46,3 +46,7 @@ One call costs O(BUFFER_SIZE + length of the returned line). Since every read is
 * `man 3 malloc`
 * 42 Norm
 * Valgrind manual: https://valgrind.org/docs/manual/mc-manual.html
+
+## AI usage
+
+An AI assistant was used to review the finished code for edge cases, memory management, and readability.
