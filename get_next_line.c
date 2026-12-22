@@ -1,4 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: wdaou <wdaou@student.42beirut.com>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/22 16:08:13 by wdaou             #+#    #+#             */
+/*   Updated: 2026/12/22 16:17:32 by wdaou            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 static size_t	line_len(const char *s)
 {
@@ -81,3 +97,25 @@ char	*get_next_line(int fd)
 	}
 	return (extract_line(&stash));
 }
+
+// int	main(void)
+// {
+// 	int		fd;
+// 	char	*line;
+// 	int		line_num;
+
+// 	fd = open("test.txt", O_RDONLY);
+// 	if (fd < 0)
+// 	{
+// 		perror("open");
+// 		return (1);
+// 	}
+// 	line_num = 1;
+// 	while ((line = get_next_line(fd)) != NULL)
+// 	{
+// 		printf("Line %d: %s \n", line_num++, line);
+// 		free(line);
+// 	}
+// 	close(fd);
+// 	return (0);
+// }
